@@ -93,42 +93,25 @@ body {
     margin: 0 auto;
 }
 
-/* Grid Layout - Forced 4 in a horizontal row */
+/* Grid Layout */
 .grid {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2rem;
-    padding-bottom: 2rem; /* space for scrollbar/shadows */
-    scrollbar-width: thin;
-    scrollbar-color: var(--forest-green) transparent;
-}
-.grid::-webkit-scrollbar { height: 10px; }
-.grid::-webkit-scrollbar-thumb { background: var(--forest-green); border-radius: 5px; }
-.grid::-webkit-scrollbar-track { background: rgba(255,255,255,0.2); border-radius: 5px; }
-
-@media (max-width: 1200px) {
-    .grid { gap: 1.5rem; }
-}
-@media (max-width: 600px) {
-    .grid { gap: 1rem; }
 }
 
-/* Cards (Glassmorphism Light) */
+/* Cards (Glassmorphism) */
 .card {
-    flex: 0 0 350px; /* Force consistent card width to scroll horizontally */
     background: var(--card-bg);
-    border: 2px solid var(--card-border);
+    border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 1.5rem;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     display: flex;
     flex-direction: column;
-    min-height: 480px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: box-shadow var(--transition); /* removed transform from JS */
-    transform-style: preserve-3d;
-    perspective: 1000px;
+    min-height: 380px;
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .card:hover {
@@ -375,10 +358,16 @@ body {
     position: fixed;
     bottom: 2rem;
     right: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     z-index: 100;
 }
+
 .toast {
-    background: var(--forest-green);
+    background: rgba(25, 30, 45, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: white;
     padding: 1rem 1.5rem;
     border-radius: 8px;
@@ -386,79 +375,13 @@ body {
     animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 2.7s;
 }
 
-@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes fadeOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
-
-/* AR/VR Motion Graphics Effects */
-.ar-vr-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: -1;
-    perspective: 1000px;
-    overflow: hidden;
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
 }
-
-.vr-shape {
-    position: absolute;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.1);
-    animation: rotate3d 20s infinite linear;
-    transform-style: preserve-3d;
-}
-
-.vr-ring {
-    width: 50vw;
-    height: 50vw;
-    max-width: 600px;
-    max-height: 600px;
-    border-radius: 50%;
-    top: 10%;
-    left: -10vw;
-    border-top: 4px solid var(--sunset-orange);
-    border-bottom: 4px solid var(--river-blue);
-}
-
-.vr-sphere {
-    width: 35vw;
-    height: 35vw;
-    max-width: 400px;
-    max-height: 400px;
-    border-radius: 50%;
-    bottom: 5%;
-    right: -5vw;
-    border: 1px dashed var(--forest-light);
-    animation: rotate3dRev 18s infinite linear;
-}
-
-.vr-wireframe {
-    width: 15vw;
-    height: 15vw;
-    max-width: 200px;
-    max-height: 200px;
-    top: 15%;
-    right: 15%;
-    border: 3px solid var(--forest-green);
-    transform: rotateX(45deg) rotateY(45deg);
-    animation: floating 8s infinite ease-in-out alternate;
-}
-
-@keyframes rotate3d {
-    0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
-    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
-}
-
-@keyframes rotate3dRev {
-    0% { transform: rotateX(360deg) rotateY(0) rotateZ(0); }
-    100% { transform: rotateX(0) rotateY(360deg) rotateZ(-360deg); }
-}
-
-@keyframes floating {
-    0% { transform: translateY(0) rotateX(45deg) rotateY(45deg); }
-    100% { transform: translateY(-40px) rotateX(60deg) rotateY(60deg); }
+@keyframes fadeOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
 }
 
 /* Responsive */
